@@ -6,8 +6,12 @@
   "scripts": {
     "postinstall": "(cd node_modules/.bin;  ln -sf ../@drumee/dev-tools/watch.sh ./drumee-dev)",
     "update": "git pull && npm run install",
-    "deploy": "drumee-deploy",
-    "dev": "drumee-dev"
+    "deploy": "drumee-server-deploy",
+    "dev": "drumee-server-devel",
+    "register-plugin": "drumee-server-plugin add",
+    "remove-plugin": "drumee-server-plugin remove",
+    "send-beta-email": "node emailing/scripts/send-beta-announcement.js",
+    "setup": "node node_modules/@drumee/server-dev-tools/env/write-env.js --type=plugin --output devel --base-dir=$(pwd)"
   },
   "dependencies": {
     "@drumee/server-core": "^1.1.73",
